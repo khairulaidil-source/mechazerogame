@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MechaZeroGame</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(255,255,255,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #666;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        #home {
+            min-height: auto;
+        }
+
+        #games, #privacy {
+            min-height: 80vh;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem 3rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #aaa;
+        }
+
+        .featured-game {
+            max-width: 1000px;
+            margin: 4rem auto;
+        }
+
+        .featured-game h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .featured-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 3px solid #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(255,255,255,0.1);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #444 0%, #222 100%);
+        }
+
+        .featured-content {
+            padding: 3rem;
+        }
+
+        .featured-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-description {
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-tags {
+            margin-top: 1.5rem;
+        }
+
+        .home-games-section {
+            margin-top: 5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,255,255,0.3);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .game-card {
+            background: #111;
+            border: 2px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #fff;
+        }
+
+        .game-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #333 0%, #111 100%);
+        }
+
+        .game-content {
+            padding: 2rem;
+        }
+
+        .game-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-card p {
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+
+        .game-tag {
+            display: inline-block;
+            background: #fff;
+            color: #000;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .privacy-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .privacy-content h3 {
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .privacy-content p {
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+
+        .privacy-content ul {
+            color: #ccc;
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #111;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 2px solid #333;
+        }
+
+        footer p {
+            color: #888;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Popup Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #1a1a1a;
+            margin: 10% auto;
+            padding: 3rem;
+            border: 2px solid #fff;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #fff;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #888;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .modal-content p {
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+
+        .platform-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.2rem 2rem;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,255,255,0.3);
+        }
+
+        .platform-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .platform-btn img {
+            height: 40px;
+            width: auto;
+        }
+
+        .itch-badge {
+            background: #FA5C5C;
+            color: #fff;
+        }
+
+        .itch-badge:hover {
+            background: #ff6b6b;
+        }
+
+        .play-badge {
+            background: #000000;
+            color: #fff;
+        }
+
+        .play-badge:hover {
+            background: #292727;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="pic/logo.png" alt="Studio Logo">
+                <span class="logo-text">MechaZeroGame</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#games" onclick="showSection('games')">Games</a></li>
+                <li><a href="#privacy" onclick="showSection('privacy')">Privacy Policy</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero">
+            <h1>Welcome to MechaZeroGame</h1>
+            <p>Make, Play and Enjoy Game!</p>
+        </div>
+
+        <div class="featured-game">
+            <h2>🎮 New Release</h2>
+            <div class="featured-card">
+                <img src="pic/lastgame.png" alt="Last Game - Cup of Death" class="featured-image">
+                <div class="featured-content">
+                    <h3>Last Game - Cup of Death</h3>
+                    <p class="featured-description">
+                        Welcome to Last Game — a psychological test of luck, fear, and your own mind.
+
+                        Each round, several cups are placed before you.
+                        One of them hides a single bullet.
+
+                        Choose a cup.
+                        If you choose wrong… you may die.
+                        Or maybe the gun is empty.
+                        Or maybe they want you to think it’s empty.
+                        You will never know until it happens.
+
+                        Survive through 15 increasing stages where the tension rises, the room changes, and your thoughts begin to betray you.
+                        Every choice matters. Every hesitation has consequences.
+                        The more you play, the more your instincts stop feeling like your own.
+
+                        Minimalist horror atmosphere
+
+                        Simple controls, deep tension
+
+                        Unpredictable outcomes
+
+                        No jumpscares — only dread
+
+
+                        Can you stay calm when your life depends on a guess?
+                        Can you outsmart fate… or does fate already know your move?
+
+                        Will you survive the final round?
+
+                    </p>
+                    <div class="featured-tags">
+                        <span class="game-tag">Action</span>
+                        <span class="game-tag">Horror</span>
+                        <span class="game-tag">PC</span>
+                        <span class="game-tag">Android</span>
+                        <span class="game-tag">NEW</span>
+                    </div>
+                    <a href="javascript:void(0)" class="cta-button" style="margin-top: 1.5rem;" onclick="openModal('Last Game - Cup of Death')">Play Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-games-section">
+            <h2>All Games</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <img src="pic/nenekkebayan.png" alt="Nenek Kebayan" class="game-image">
+                    <div class="game-content">
+                        <h3>Nenek Kebayan</h3>
+                        <p>
+                            Ali is a smart and kind high school teenager. He lives with his parents in the city. One day, he was involved in a road accident and was injured. After a few weeks, Ali's parents had to leave Ali because of work. At first, Ali's parents did not want to leave Ali alone at home because he had not fully recovered from the accident. Ali forced his parents to go there because it involved their work reputation. Ali's parents decided to send Ali to his grandparents' house in the village. It's been 20 years since they haven't returned to the village. Grandparents are so friendly to them even though they haven't been back there for a long time since they had a fight. Ali is very excited because this is his first experience living with grandparents. His feeling of excitement didn't last long since he felt something was wrong from the first day he lived there.
+                        </p>
+                        <span class="game-tag">Survival</span>
+                        <span class="game-tag">Horror</span>
+                        <span class="game-tag">PC</span>
+                        <a href="javascript:void(0)" class="cta-button" style="margin-top: 1rem;" onclick="openModal('Nenek Kebayan')">Play Now</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="pic/paper.png" alt="Paper" class="game-image">
+                    <div class="game-content">
+                        <h3>Paper</h3>
+                        <p>
+                            Awakening in an abandoned construction site in the middle of a dense forest, you find yourself holding nothing but a flashlight. You have no idea how you got here, and your only thought is to escape. But it won't be easy - the site is filled with hidden dangers, obstacles, and a lurking monster that stalks you through the darkness.
+
+                            As you search for a way out, you must unravel the mystery of your situation and confront the sinister forces that seem to be working against you. With each step you take, the tension mounts, and the stakes grow higher. Can you escape this forgotten place and uncover the truth behind your predicament before the monster catches you?
+                        </p>
+                        <span class="game-tag">Survival</span>
+                        <span class="game-tag">Horror</span>
+                        <span class="game-tag">PC</span>
+                        <a href="javascript:void(0)" class="cta-button" style="margin-top: 1rem;" onclick="openModal('Paper')">Play Now</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="pic/paperthefirst.png" alt="PAPER The First" class="game-image">
+                    <div class="game-content">
+                        <h3>PAPER The First</h3>
+                        <p>
+                            You wake up in a place you don't know with a flashlight. That place was so dark. You can barely see unfinished structures in front of you and you know something is watching you in the dark.
+                        </p>
+                        <span class="game-tag">Survival</span>
+                        <span class="game-tag">Horror</span>
+                        <span class="game-tag">PC</span>
+                        <a href="javascript:void(0)" class="cta-button" style="margin-top: 1rem;" onclick="openModal('PAPER The First')">Play Now</a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <img src="pic/stackthecar.png" alt="Stack The Car" class="game-image">
+                    <div class="game-content">
+                        <h3>Stack The Car</h3>
+                        <p>Challenge yourself to stack the car and see how high you can stack it.</p>
+                        <span class="game-tag">Puzzle</span>
+                        <span class="game-tag">Arcade</span>
+                        <span class="game-tag">PC</span>
+                        <a href="javascript:void(0)" class="cta-button" style="margin-top: 1rem;" onclick="openModal('Stack The Car')">Play Now</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="games" class="hidden">
+        <h2>My Games</h2>
+        <div class="games-grid">
+            <div class="game-card">
+                <img src="pic/lastgame.png" alt="Last Game - Cup of Death" class="game-image">
+                <div class="game-content">
+                    <h3>Last Game - Cup of Death</h3>
+                    <p>
+                        Welcome to Last Game — a psychological test of luck, fear, and your own mind.
+
+                        Each round, several cups are placed before you.
+                        One of them hides a single bullet.
+
+                        Choose a cup.
+                        If you choose wrong… you may die.
+                        Or maybe the gun is empty.
+                        Or maybe they want you to think it’s empty.
+                        You will never know until it happens.
+
+                        Survive through 15 increasing stages where the tension rises, the room changes, and your thoughts begin to betray you.
+                        Every choice matters. Every hesitation has consequences.
+                        The more you play, the more your instincts stop feeling like your own.
+
+                        Minimalist horror atmosphere
+
+                        Simple controls, deep tension
+
+                        Unpredictable outcomes
+
+                        No jumpscares — only dread
+
+
+                        Can you stay calm when your life depends on a guess?
+                        Can you outsmart fate… or does fate already know your move?
+
+                        Will you survive the final round?
+                    </p>
+                    <span class="game-tag">Action</span>
+                    <span class="game-tag">Horror</span>
+                    <span class="game-tag">PC</span>
+                    <span class="game-tag">Android</span>
+                    <span class="game-tag">NEW</span>
+                    <a href="javascript:void(0)" class="cta-button" style="margin-top: 1rem;" onclick="openModal('Last Game - Cup of Death')">Play Now</a>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="pic/nenekkebayan.png" alt="Nenek Kebayan" class="game-image">
+                <div class="game-content">
+                    <h3>Nenek Kebayan</h3>
+                    <p>
+                        Ali is a smart and kind high school teenager. He lives with his parents in the city. One day, he was involved in a road accident and was injured. After a few weeks, Ali's parents had to leave Ali because of work. At first, Ali's parents did not want to leave Ali alone at home because he had not fully recovered from the accident. Ali forced his parents to go there because it involved their work reputation. Ali's parents decided to send Ali to his grandparents' house in the village. It's been 20 years since they haven't returned to the village. Grandparents are so friendly to them even though they haven't been back there for a long time since they had a fight. Ali is very excited because this is his first experience living with grandparents. His feeling of excitement didn't last long since he felt something was wrong from the first day he lived there.
+                    </p>
+                    <span class="game-tag">Survival</span>
+                    <span class="game-tag">Horror</span>
+                    <span class="game-tag">PC</span>
+                    <a href="javascript:void(0)" class="cta-button" style="margin-top: 1rem;" onclick="openModal('Nenek Kebayan')">Play Now</a>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="pic/paper.png" alt="Paper" class="game-image">
+                <div class="game-content">
+                    <h3>Paper</h3>
+                    <p>
+                        Awakening in an abandoned construction site in the middle of a dense forest, you find yourself holding nothing but a flashlight. You have no idea how you got here, and your only thought is to escape. But it won't be easy - the site is filled with hidden dangers, obstacles, and a lurking monster that stalks you through the darkness.
+
+                        As you search for a way out, you must unravel the mystery of your situation and confront the sinister forces that seem to be working against you. With each step you take, the tension mounts, and the stakes grow higher. Can you escape this forgotten place and uncover the truth behind your predicament before the monster catches you?
+                    </p>
+                    <span class="game-tag">Survival</span>
+                    <span class="game-tag">Horror</span>
+                    <span class="game-tag">PC</span>
+                    <a href="javascript:void(0)" class="cta-button" style="margin-top: 1rem;" onclick="openModal('Paper')">Play Now</a>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="pic/paperthefirst.png" alt="PAPER The First" class="game-image">
+                <div class="game-content">
+                    <h3>PAPER The First</h3>
+                    <p>
+                        You wake up in a place you don't know with a flashlight. That place was so dark. You can barely see unfinished structures in front of you and you know something is watching you in the dark.
+                    </p>
+                    <span class="game-tag">Survival</span>
+                    <span class="game-tag">Horror</span>
+                    <span class="game-tag">PC</span>
+                    <a href="javascript:void(0)" class="cta-button" style="margin-top: 1rem;" onclick="openModal('PAPER The First')">Play Now</a>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <img src="pic/stackthecar.png" alt="Stack The Car" class="game-image">
+                <div class="game-content">
+                    <h3>Stack The Car</h3>
+                    <p>Challenge yourself to stack the car and see how high you can stack it.</p>
+                    <span class="game-tag">Puzzle</span>
+                    <span class="game-tag">Arcade</span>
+                    <span class="game-tag">PC</span>
+                    <a href="javascript:void(0)" class="cta-button" style="margin-top: 1rem;" onclick="openModal('Stack The Car')">Play Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="privacy" class="hidden privacy-content">
+        <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> [30/05/2025 12:00 A.M]</p>
+
+    <p>This Privacy Policy describes how <strong>MechaZeroGame</strong> ("we", "our", or "us") collects, uses, and shares information when you use our Android games.</p>
+
+    <p>By playing our games, you agree to the collection and use of information in accordance with this policy.</p>
+
+    <h2>1. Information We Collect</h2>
+    <p>We collect limited information necessary to provide a better gaming experience and serve ads. This includes:</p>
+    <ul>
+        <li><strong>Device Information:</strong> such as your device model, operating system, unique device identifiers, and IP address.</li>
+        <li><strong>Usage Information:</strong> interactions with our games (e.g., time played, levels completed, in-game behavior).</li>
+        <li><strong>Advertising Data:</strong> data used to serve and personalize ads, including ad impressions, clicks, and engagement.</li>
+        <li><strong>Google Play Games Services Data:</strong> such as your gamer ID, achievements, and leaderboards (only if you choose to sign in).</li>
+    </ul>
+
+    <h2>2. How We Use Information</h2>
+    <ul>
+        <li>Serve personalized and non-personalized ads.</li>
+        <li>Improve game performance and fix bugs.</li>
+        <li>Integrate with Google Play Games features (like achievements and leaderboards).</li>
+        <li>Analyze game usage to improve our products.</li>
+    </ul>
+
+    <h2>3. Third-Party Services</h2>
+    <p>Our games use the following third-party services, which may collect data according to their own privacy policies:</p>
+    <ul>
+        <li><a href="https://unity.com/legal/privacy-policy" target="_blank">Unity Ads</a></li>
+        <li><a href="https://policies.google.com/privacy" target="_blank">Google AdMob</a></li>
+        <li><a href="https://policies.google.com/privacy" target="_blank">Google Play Games Services</a></li>
+    </ul>
+    <p>These services may use cookies and similar technologies to personalize ads and analyze usage.</p>
+
+    <h2>4. Children’s Privacy</h2>
+    <p>Our games are not directed toward children under the age of 13 (or the equivalent minimum age in your country). We do not knowingly collect personal information from children. If you believe we have unintentionally collected such data, please contact us, and we will delete it promptly.</p>
+
+    <h2>5. Data Security</h2>
+    <p>We take reasonable steps to protect your information, but no system is completely secure. Use of our games is at your own risk.</p>
+
+    <h2>6. Your Rights and Choices</h2>
+    <p>Depending on your location, you may have rights regarding your personal data, such as:</p>
+    <ul>
+        <li>Requesting access to or deletion of your data</li>
+        <li>Opting out of personalized ads (can be done via your device settings or ad settings in Google)</li>
+    </ul>
+    <p>To exercise any rights, contact us at the email below.</p>
+
+    <h2>7. Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Changes will be posted within the app or on our website. Continued use of our games means you accept the updated policy.</p>
+
+    <h2>8. Contact Us</h2>
+    <p>If you have any questions or concerns about this Privacy Policy, you may contact us at:</p>
+    <p><strong>Email:</strong> mechazerojams@gmail.com<br>
+       <strong>Studio:</strong> MechaZeroGame</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 MechaZeroGame. All rights reserved.</p>
+    </footer>
+
+    <!-- Modal Popup -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modalGameTitle">Game Title</h3>
+            <p>Choose your platform:</p>
+            <div class="platform-buttons">
+                <a href="#" id="itchioLink" class="platform-btn itch-badge" target="_blank">
+                    <img src="pic/itchio.png" alt="Available on itch.io">
+                </a>
+                <a href="#" id="googleplayLink" class="platform-btn play-badge" target="_blank">
+                    <img src="pic/googleplay.png" alt="Available on google play">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game URLs - Replace these with your actual game links
+        const gameLinks = {
+            'Last Game - Cup of Death': {
+                itchio: 'https://mechazero.itch.io/last-game',
+                googlePlay: 'https://play.google.com/store/apps/details?id=com.mechazerogame.lastgame'
+            },
+            'Nenek Kebayan': {
+                itchio: 'https://mechazero.itch.io/nenek-kebayan',
+                googlePlay: ''
+            },
+            'Paper': {
+                itchio: 'https://mechazero.itch.io/paper',
+                googlePlay: ''
+            },
+            'PAPER The First': {
+                itchio: 'https://mechazero.itch.io/paper-the-first',
+                googlePlay: ''
+            },
+            'Stack The Car': {
+                itchio: 'https://mechazero.itch.io/stack-the-car',
+                googlePlay: ''
+            }
+        };
+
+        function openModal(gameName) {
+            const modal = document.getElementById('gameModal');
+            const modalTitle = document.getElementById('modalGameTitle');
+            const itchioLink = document.getElementById('itchioLink');
+            const googlePlayLink = document.getElementById('googleplayLink');
+
+            modalTitle.textContent = gameName;
+            
+            if (gameLinks[gameName]) {
+                itchioLink.href = gameLinks[gameName].itchio;
+                googlePlayLink.href = gameLinks[gameName].googlePlay;
+                
+                // Hide Google Play button if no link
+                if (!gameLinks[gameName].googlePlay) {
+                    googlePlayLink.style.display = 'none';
+                } else {
+                    googlePlayLink.style.display = 'flex';
+                }
+            }
+
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('gameModal');
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('gameModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                if (section.id === sectionId) {
+                    section.classList.remove('hidden');
+                } else if (section.id !== '') {
+                    section.classList.add('hidden');
+                }
+            });
+        }
+
+        // Initialize - show home by default
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
